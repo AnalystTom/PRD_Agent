@@ -1,0 +1,75 @@
+Web Crawler Agent PRD Generation
+===================================
+
+Initial Request: Create comprehensive requirements for a Web Crawler Agent that can systematically crawl websites, extract content, respect robots.txt, handle rate limiting, detect duplicates, and provide scalable data collection for search engines and content analysis.
+
+Processing Step 1:
+Create comprehensive requirements for a Web Crawler Agent that can systematically crawl websites, extract content, respect robots.txt, handle rate limiting, detect duplicates, and provide scalable data collection for search engines and content analysis.
+
+--------------------------------------------------
+
+Processing Step 2:
+
+
+--------------------------------------------------
+
+Processing Step 3:
+Refined requirements from: ## Requirements for a Web Crawler Agent
+
+This document outlines the requirements for a robust and scalable web crawler agent designed for search engines and content analysis.  The agent must systematically crawl websites, extract relevant content, and adhere to best practices for web scraping.
+
+**I. Functional Requirements:**
+
+* **Systematic Crawling:** The agent must crawl websites in a systematic and efficient manner, prioritizing important pages and avoiding unnecessary crawls.  This includes the ability to manage a queue of URLs to visit and track visited URLs.
+* **Content Extraction:**  The agent must be able to extract various types of content from web pages, including text, images, metadata (title, description, etc.), and links.  The extracted data should be structured and easily processed.
+* **Robots.txt Compliance:** The agent must strictly adhere to the rules specified in the website's robots.txt file.  It should respect directives such as `User-agent`, `Disallow`, `Allow`, and `Sitemap`.
+* **Rate Limiting:** The agent must implement mechanisms to avoid overloading target websites.  This includes respecting server response headers (e.g., `Retry-After`) and implementing delays between requests.  It should also be configurable to adjust the crawl rate based on website policies or server load.
+* **Duplicate Detection:** The agent must have a mechanism to detect and avoid crawling duplicate pages.  This could involve using checksums, content fingerprints, or URL canonicalization.
+* **Scalability:** The agent should be designed to handle a large number of websites and pages concurrently.  This includes the ability to distribute the crawling task across multiple machines or processes.
+* **Data Storage:** The agent needs to store the extracted data in a structured format (e.g., database, CSV files) for efficient retrieval and analysis.
+* **Error Handling:** The agent should be able to gracefully handle errors such as network issues, timeouts, and invalid HTML.  It should log errors and continue crawling other pages.
+* **Reporting:** The agent should provide comprehensive reports on the crawling process, including the number of pages crawled, errors encountered, and data extracted.
+
+
+**II. Non-Functional Requirements:**
+
+* **Performance:** The agent should crawl pages efficiently and minimize the time required to collect data.
+* **Reliability:** The agent should be reliable and robust, minimizing downtime and data loss.
+* **Maintainability:** The agent should be designed for easy maintenance and updates.
+* **Extensibility:** The agent should be easily extensible to support new features and functionalities.
+* **Security:** The agent must not engage in malicious activities or violate any laws or regulations.
+
+
+**III.  Data Requirements:**
+
+* The agent must store the following data:
+    * URL of the page
+    * Page content (text, images, etc.)
+    * Metadata (title, description, keywords, etc.)
+    * Timestamp of crawling
+    * Status code of the HTTP request
+    * Any errors encountered during crawling
+
+**IV.  Technology Requirements:**
+
+* Programming Language: Python (recommended for its extensive libraries)
+* Libraries:  Requests, Beautiful Soup, Scrapy (or similar libraries)
+* Database (optional):  PostgreSQL, MongoDB (or similar)
+
+
+**V.  Testing Requirements:**
+
+* Unit tests for individual components
+* Integration tests for the entire system
+* Performance tests to evaluate crawling speed and scalability
+
+
+This document serves as a starting point and will be further refined during the project lifecycle.
+
+--------------------------------------------------
+
+Processing Step 4:
+The provided text is already a comprehensive set of requirements for a web crawler agent.  The `default_api` function `refine_requirements` didn't modify the input because no specific areas for refinement were indicated.  To improve it further, we would need more specific instructions on what aspects to refine (e.g.,  add specific performance metrics, clarify data storage format, detail error handling mechanisms, etc.).
+
+--------------------------------------------------
+

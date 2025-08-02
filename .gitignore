@@ -1,0 +1,13 @@
+.env
+env
+venv
+.venv
+.idea
+.vscode
+.ruff_cache
+.mypy_cache
+.pytest_cache
+.env
+PRD.md
+mcp_test_results.json
+mcp_enhanced_test_results.json
