@@ -20,7 +20,8 @@ class MCPToolsManager:
         """Retrieve tool configurations from environment variables"""
         return {
             "context7": {"url": os.getenv("CONTEXT7_API_URL", "https://mcp.context7.com/mcp")},
-            "firecrawl": {"url": os.getenv("FIRECRAWL_API_URL", "https://api.firecrawl.dev/v1")}
+            "firecrawl": {"url": os.getenv("FIRECRAWL_API_URL", "https://api.firecrawl.dev/v1")},
+            "filesystem": {"url": "stdio://filesystem"}
         }
 
     async def check_tool_health(self, name: str, url: str) -> MCPToolHealth:

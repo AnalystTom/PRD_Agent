@@ -1,0 +1,10 @@
+langchain-google-genai
+langchain-mcp-adapters
+langchain-core
+langchain
+langgraph
+python-dotenv
+pydantic
+aiofiles
+deepagents
+tavily-python

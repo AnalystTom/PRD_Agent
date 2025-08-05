@@ -84,6 +84,11 @@ class ToolAccessChecker:
                 "env": {
                     "FIRECRAWL_API_KEY": os.getenv("FIRECRAWL_API_KEY", "")
                 }
+            },
+            "filesystem": {
+                "command": "npx",
+                "args": ["-y", "@modelcontextprotocol/server-filesystem", "."],
+                "transport": "stdio",
             }
         }
     

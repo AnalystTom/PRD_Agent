@@ -4,6 +4,9 @@
 
 PRD Agent is a tool for automating the generation of Product Requirements Documents (PRDs) using a multi-tool approach powered by LangGraph and LangChain with integration to multiple MCP tools.
 
+
+Run the chat with prd_chat_agent.py
+
 ## Project Structure
 
 ```

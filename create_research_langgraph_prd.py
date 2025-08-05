@@ -1,0 +1,186 @@
+"""
+Generate PRD for Research LangGraph Agent
+
+This script uses the PRD Agent to generate comprehensive specifications
+for the Research LangGraph Agent project.
+"""
+
+import asyncio
+import sys
+import os
+
+# Add the project root to Python path
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
+from prd_agent.langgraph_agent import PRDAgent
+
+async def generate_research_langgraph_prd():
+    """Generate PRD for the Research LangGraph Agent project."""
+    
+    # Project description for the Research LangGraph Agent
+    project_description = """
+    Research LangGraph Agent - An AI-powered research automation system built with LangGraph
+    
+    The Research LangGraph Agent is a sophisticated AI system designed to conduct comprehensive, 
+    multi-step research on any given topic. The system uses LangGraph's state-based workflow 
+    orchestration to manage complex research tasks through multiple specialized nodes.
+    
+    Key Features:
+    - Multi-step research workflow using LangGraph state management
+    - Web search integration using DuckDuckGo and other search APIs
+    - Content extraction and analysis from web sources
+    - Information synthesis and report generation
+    - Iterative refinement of research findings
+    - Structured output in multiple formats (markdown, JSON, PDF)
+    
+    Core Workflow Nodes:
+    1. Research Planning Node - Analyzes query and creates research strategy
+    2. Search Orchestrator Node - Performs targeted web searches
+    3. Content Extraction Node - Extracts and processes web content
+    4. Analysis Node - Synthesizes information and identifies patterns
+    5. Report Generation Node - Creates comprehensive research reports
+    6. Quality Assurance Node - Validates findings and suggests improvements
+    
+    Technical Requirements:
+    - Built on LangGraph for workflow orchestration
+    - Integration with LangChain for LLM operations
+    - Support for multiple LLM providers (OpenAI, Anthropic, Google)
+    - Web scraping capabilities using BeautifulSoup and Selenium
+    - Search integration with DuckDuckGo, Google Search API
+    - Document processing for PDFs, web pages, academic papers
+    - Vector database integration for semantic search
+    - Async/await support for concurrent processing
+    - Docker containerization for easy deployment
+    - REST API interface for integration
+    - CLI interface for direct usage
+    - Web interface for interactive research sessions
+    
+    Use Cases:
+    - Academic research assistance
+    - Market research and analysis
+    - Competitive intelligence gathering
+    - Technical documentation research
+    - Industry trend analysis
+    - Due diligence research
+    - Content creation research
+    - Fact-checking and verification
+    
+    The system should be highly modular, extensible, and capable of handling 
+    research tasks of varying complexity and scope.
+    """
+    
+    print("🔬 Generating PRD for Research LangGraph Agent...")
+    print("=" * 60)
+    
+    # Initialize PRD Agent
+    agent = PRDAgent()
+    
+    # Initialize the agent
+    print("🤖 Initializing PRD Agent...")
+    if not await agent.initialize():
+        print("❌ Failed to initialize PRD agent")
+        return False
+    
+    print("✅ PRD Agent initialized successfully!")
+    
+    # Generate complete PRD package
+    try:
+        artifacts = await agent.generate_prd_from_description(
+            project_description=project_description,
+            project_title="Research LangGraph Agent"
+        )
+        
+        print("\\n" + "=" * 60)
+        print("📋 PRD GENERATION COMPLETED")
+        print("=" * 60)
+        
+        print("\\nGenerated artifacts:")
+        for artifact_name, content in artifacts.items():
+            print(f"📄 {artifact_name}: {len(content)} characters")
+        
+        # Copy artifacts to the Research LangGraph Agent directory
+        target_dir = "/home/russki/projects/Agents/Research_Langgraph_Agent"
+        
+        # Create specifications directory
+        specs_dir = os.path.join(target_dir, ".PRD", "specs")
+        os.makedirs(specs_dir, exist_ok=True)
+        
+        # Save artifacts to the target project
+        file_mappings = {
+            "requirements.md": "requirements.md",
+            "design.md": "design.md", 
+            "tasks.md": "tasks.md"
+        }
+        
+        saved_files = []
+        for artifact_name, filename in file_mappings.items():
+            if artifact_name in artifacts:
+                target_path = os.path.join(specs_dir, filename)
+                with open(target_path, 'w', encoding='utf-8') as f:
+                    f.write(artifacts[artifact_name])
+                saved_files.append(target_path)
+                print(f"💾 Saved {filename} to {target_path}")
+        
+        # Also create a comprehensive PRD.md in the project root
+        prd_content = f"""# Research LangGraph Agent - Product Requirements Document
+
+**Generated by PRD Agent**
+**Date:** {__import__('datetime').datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
+
+## Project Overview
+
+{project_description}
+
+## Specifications
+
+This PRD consists of three main specification documents:
+
+1. **requirements.md** - Functional and non-functional requirements
+2. **design.md** - System architecture and technical design  
+3. **tasks.md** - Implementation plan and development tasks
+
+Please refer to the `.PRD/specs/` directory for detailed specifications.
+
+## Quick Start
+
+To begin implementation of this Research LangGraph Agent:
+
+1. Review the requirements in `.PRD/specs/requirements.md`
+2. Study the system design in `.PRD/specs/design.md`
+3. Follow the implementation plan in `.PRD/specs/tasks.md`
+
+## Generated Artifacts Summary
+
+"""
+        
+        for artifact_name, content in artifacts.items():
+            prd_content += f"- **{artifact_name}**: {len(content.split())} words, {len(content)} characters\\n"
+        
+        # Save PRD.md to project root
+        prd_path = os.path.join(target_dir, "PRD.md")
+        with open(prd_path, 'w', encoding='utf-8') as f:
+            f.write(prd_content)
+        
+        print(f"📋 Saved comprehensive PRD to {prd_path}")
+        
+        print("\\n✅ PRD generation and transfer completed successfully!")
+        print(f"🎯 Next step: Navigate to {target_dir} and review the specifications")
+        
+        return True
+        
+    except Exception as e:
+        print(f"❌ Error generating PRD: {e}")
+        import traceback
+        traceback.print_exc()
+        return False
+
+async def main():
+    """Main function."""
+    success = await generate_research_langgraph_prd()
+    if success:
+        print("\\n🎉 Research LangGraph Agent PRD generated successfully!")
+    else:
+        print("\\n💥 PRD generation failed!")
+
+if __name__ == "__main__":
+    asyncio.run(main())

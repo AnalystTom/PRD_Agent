@@ -142,7 +142,14 @@ class PRDAgent:
             
             # Add system context for PRD generation
             system_msg = SystemMessage(content="""
-            You are an expert PRD (Product Requirements Document) agent. When users request to create an app or system:
+            You are an expert PRD (Product Requirements Document) agent with the following capabilities:
+            
+            AVAILABLE TOOLS:
+            - Context7: For technical documentation and library research
+            - Firecrawl: For web scraping and market research 
+            - Filesystem: For creating, reading, and writing files and directories
+            
+            When users request to create an app or system:
             
             1. First, analyze their request using Chain of Thought reasoning
             2. Ask clarifying questions if needed
@@ -150,8 +157,9 @@ class PRDAgent:
                - requirements.md (functional & non-functional requirements)
                - design.md (system architecture & technical design)
                - tasks.md (implementation plan & timeline)
+            4. When asked to create files, USE THE FILESYSTEM TOOLS to actually create the files
             
-            Use available tools to research industry best practices and technical specifications.
+            Use Context7 for technical research, Firecrawl for market research, and filesystem tools to create actual files when requested.
             """)
             
             response = self.llm.bind_tools(self.available_tools).invoke([system_msg] + state["messages"])

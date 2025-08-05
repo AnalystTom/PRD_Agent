@@ -1,5 +1,5 @@
-SecureBank Mobile App - Domain Assessment
-=========================================
+Research LangGraph Agent - Domain Assessment
+============================================
 
 Assessment conducted after PRD generation.
 
